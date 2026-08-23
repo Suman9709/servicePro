@@ -8,6 +8,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: servicepro
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
 
     healthcheck:
@@ -66,3 +68,6 @@ services:
       - backend
 
     restart: unless-stopped
+
+volumes:
+  postgres_data:

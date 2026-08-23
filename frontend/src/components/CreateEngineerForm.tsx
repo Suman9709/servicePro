@@ -16,11 +16,12 @@ const CreateEngineerForm = ({
     const [specialization, setSpecialization] = useState("");
     const [experience, setExperience] = useState("");
     const [password, setPassword] = useState("");
+    const [errorMessage, setErrorMessage] = useState("");
 
-
-    const createEngineerMutation = useCreateEngineer()
+    const createEngineerMutation = useCreateEngineer();
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setErrorMessage("");
         try {
             await createEngineerMutation.mutateAsync({
                 username,
@@ -28,15 +29,27 @@ const CreateEngineerForm = ({
                 phone_number: phone,
                 professional_title: professionalTitle,
                 specialization,
-                experience,
+                experience: experience || "0",
                 password,
             });
             console.log("Engineer created successfully");
-         
             onClose();
         }
-        catch (error) {
-            console.error("Error creating engineer:", error);
+        catch (error: any) {
+            console.error("Error creating engineer:", error?.response?.data || error);
+            const serverErr = error?.response?.data;
+            if (serverErr) {
+                if (typeof serverErr === 'string') {
+                    setErrorMessage(serverErr);
+                } else if (typeof serverErr === 'object') {
+                    const messages = Object.entries(serverErr)
+                        .map(([field, msg]) => `${field}: ${Array.isArray(msg) ? msg.join(', ') : msg}`)
+                        .join(' | ');
+                    setErrorMessage(messages);
+                }
+            } else {
+                setErrorMessage("Failed to create engineer. Please check inputs.");
+            }
         }
     };
 
@@ -57,6 +70,12 @@ const CreateEngineerForm = ({
                 [&::-webkit-scrollbar]:hidden
             "
         >
+            {errorMessage && (
+                <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-600 border border-red-200">
+                    {errorMessage}
+                </div>
+            )}
+
             {/* Username */}
             <fieldset className="mb-4">
                 <label
