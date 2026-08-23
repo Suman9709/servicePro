@@ -2,7 +2,6 @@ import {
     CheckCircleIcon,
     ClockIcon,
     WrenchIcon,
-    XCircleIcon,
 } from "@phosphor-icons/react";
 
 import {

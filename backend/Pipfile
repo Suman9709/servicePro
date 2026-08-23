@@ -9,6 +9,9 @@ djangorestframework = "*"
 djangorestframework-simplejwt = "*"
 pillow = "*"
 django-cors-headers = "*"
+django-redis = "*"
+redis = "*"
+psycopg = {extras = ["binary"], version = "*"}
 
 [dev-packages]
 
