@@ -9,29 +9,24 @@ class EngineerProfileSerializer(serializers.ModelSerializer):
 
     email = serializers.EmailField(
         source="user.email",
-
+        read_only=True,
     )
 
     username = serializers.CharField(
         source="user.username",
-
+        read_only=True,
     )
 
     phone_number = serializers.CharField(
         source="user.phone_number",
-
+        read_only=True,
     )
-    professional_title = serializers.CharField(
-        source="professional_title",
-    ),
+
     specialization = serializers.CharField(
-        source="specialization",
         required=False,
-        allow_blank=True
-    ),
-    experience = serializers.CharField(
-        source="experience",
-    ),
+        allow_blank=True,
+    )
+
     class Meta:
         model = EngineerProfile
 
@@ -63,6 +58,7 @@ class CreateEngineerSerializer(serializers.ModelSerializer):
     )
     phone_number = serializers.CharField(write_only=True)
     password = serializers.CharField(write_only=True)
+    experience = serializers.IntegerField(required=False, default=0)
 
     class Meta:
         model = EngineerProfile
@@ -77,7 +73,8 @@ class CreateEngineerSerializer(serializers.ModelSerializer):
             "experience",
         ]
         extra_kwargs = {
-            "specialization": {"required": False, "allow_blank": True}
+            "specialization": {"required": False, "allow_blank": True},
+            "professional_title": {"required": False, "allow_blank": True},
         }
 
     @transaction.atomic

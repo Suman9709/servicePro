@@ -13,9 +13,14 @@ from accounts.serializers import CustomerProfileSerializer
 # Create your views here.
 
 class GetAllEngineersList(viewsets.ModelViewSet):
-    queryset = EngineerProfile.objects.select_related("user").all()
     serializer_class = EngineerProfileSerializer
-    
+
+    def get_queryset(self):
+        engineer_users = RegisterUserModel.objects.filter(role=RegisterUserModel.Role.ENGINEER)
+        for user in engineer_users:
+            EngineerProfile.objects.get_or_create(user=user)
+        return EngineerProfile.objects.select_related("user").all()
+
 
 class GetAllCustomersList(viewsets.ModelViewSet):
     queryset = RegisterUserModel.objects.filter(role=RegisterUserModel.Role.CUSTOMER)

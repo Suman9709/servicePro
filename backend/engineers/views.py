@@ -48,7 +48,7 @@ class EngineerDetailView(APIView):
     
     
 class EngineerProfileView(APIView):
-    permission_classes = [IsAuthenticated, IsEngineer]
+    permission_classes = [IsAuthenticated, IsEngineer, IsAdmin]
     def get(self, request):
         engineer_profile = get_object_or_404(EngineerProfile,  user=request.user)
         serializer = EngineerProfileSerializer(engineer_profile)
